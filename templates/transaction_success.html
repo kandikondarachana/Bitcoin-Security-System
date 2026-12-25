@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction Successful</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1220;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            width: 90%;
+            max-width: 750px;
+            margin: 50px auto;
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: auto;
+            border-radius: 50%;
+            background: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .result {
+            margin-top: 30px;
+            background: #0b1220;
+            border: 1px solid #263449;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .row-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #263449;
+        }
+
+        .row-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            color: #ffffff;
+            word-break: break-all;
+        }
+
+        .verified {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .btn-dashboard {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            padding: 13px;
+            border-radius: 9px;
+        }
+
+        .btn-dashboard:hover {
+            color: white;
+            background: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h2>
+        Transaction Successful
+    </h2>
+
+    <p class="subtitle">
+        ECC signature verified and transaction confirmed
+    </p>
+
+
+    <div class="result">
+
+        <div class="row-item">
+
+            <span class="label">
+                Transaction Hash
+            </span>
+
+            <span class="value">
+                {{ transaction.transaction_hash }}
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                Sender
+            </span>
+
+            <span class="value">
+                {{ transaction.sender }}
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                Receiver
+            </span>
+
+            <span class="value">
+                {{ transaction.receiver }}
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                Amount
+            </span>
+
+            <span class="value">
+                {{ "%.8f"|format(transaction.amount) }} BTC
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                ECC Algorithm
+            </span>
+
+            <span class="value">
+                secp256k1
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                Digital Signature
+            </span>
+
+            <span class="value">
+                {{ transaction.signature[:30] }}...
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                Security Verification
+            </span>
+
+            <span class="verified">
+                ✓ ECC Signature Verified
+            </span>
+
+        </div>
+
+
+        <div class="row-item">
+
+            <span class="label">
+                Status
+            </span>
+
+            <span class="verified">
+                {{ transaction.status }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="btn-dashboard"
+    >
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

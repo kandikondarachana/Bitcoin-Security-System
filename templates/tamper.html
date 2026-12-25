@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Transaction Tampering Simulator{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">CRYPTOGRAPHIC INTEGRITY TEST</div><h1>Transaction Tampering Simulator</h1><p>Compares the signed transaction against a deliberately altered receiver address.</p></div></section>
+<div class="feature-grid">
+<section class="card"><h2>Original Transaction</h2><p><strong>Receiver:</strong> <code>{{ transaction.receiver }}</code></p><p><strong>Amount:</strong> {{ "%.8f"|format(transaction.amount) }} BTC</p><p><strong>SHA-256:</strong> <code>{{ transaction.transaction_hash }}</code></p><span class="score-pill {{ 'passed' if original_valid else 'failed' }}">{{ "Signature valid" if original_valid else "Signature invalid" }}</span></section>
+<section class="card"><h2>Altered Transaction</h2><p><strong>Receiver:</strong> <code>{{ altered_receiver }}</code></p><p><strong>Amount:</strong> {{ "%.8f"|format(transaction.amount) }} BTC</p><p><strong>SHA-256:</strong> <code>{{ altered_hash }}</code></p><span class="score-pill {{ 'passed' if altered_valid else 'failed' }}">{{ "Signature valid" if altered_valid else "Tampering detected · Signature invalid" }}</span></section>
+</div><section class="card"><p class="notice">The simulator changes the receiver field after signing. A digital signature verifies the exact transaction data signed originally; changing signed data should cause verification to fail.</p><a class="btn btn-outline" href="{{ url_for('history') }}">Back to Transaction History</a></section>
+{% endblock %}

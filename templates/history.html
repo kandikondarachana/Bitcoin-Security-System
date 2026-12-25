@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Transaction History{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">TRANSACTIONS</div><h1>Transaction History</h1><p>Signed and verified transactions associated with your wallet.</p></div></section>
+<div class="card table-card"><div class="table-wrap"><table><tr><th>Date</th><th>Direction</th><th>Amount</th><th>Hash</th><th>Status</th><th>Integrity Test</th></tr>{% for tx in transactions %}<tr><td>{{ tx.timestamp.strftime('%d-%m-%Y %H:%M') }}</td><td>{% if tx.sender == user.wallet_address %}Sent{% else %}Received{% endif %}</td><td>{{ "%.8f"|format(tx.amount) }} BTC</td><td><code>{{ tx.transaction_hash[:18] }}...</code></td><td><span class="badge success">{{ tx.status }}</span></td><td><a class="btn btn-outline" href="{{ url_for('transaction_tamper', transaction_id=tx.id) }}">Test Tampering</a></td></tr>{% else %}<tr><td colspan="6" class="muted">No transactions found.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

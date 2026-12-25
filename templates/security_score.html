@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Wallet Security Score{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">WALLET SECURITY ASSESSMENT</div><h1>Wallet Security Score</h1><p>Educational checklist score based on configured wallet safeguards.</p></div></section>
+<section class="card score-card"><div class="score-number">{{ score }}<span>/100</span></div><h2>Security Level: {{ level }}</h2><p>Wallet: <code>{{ user.wallet_address }}</code></p><p>Valid signatures checked: {{ verified_count }}</p></section>
+<section class="card"><h2>Security Checklist</h2>{% for label,passed,points in checks %}<div class="score-row"><div><strong>{{ label }}</strong><small>{{ "Completed" if passed else "Not completed" }}</small></div><span class="score-pill {{ 'passed' if passed else 'failed' }}">{{ points if passed else 0 }}/{{ points }}</span></div>{% endfor %}<p class="notice">This score is an educational checklist, not a professional security audit or guarantee against attacks. Private key storage remains dependent on this local demo's configuration.</p><a class="btn btn-outline" href="{{ url_for('dashboard') }}">Back to Dashboard</a></section>
+{% endblock %}

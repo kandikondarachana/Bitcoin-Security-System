@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="form-page"><div class="card form-card"><div class="eyebrow">ACCOUNT</div><h1>Profile</h1><form method="POST" action="{{ url_for('profile') }}"><label>Full Name</label><input name="fullname" value="{{ user.fullname }}" required><label>Username</label><input name="username" value="{{ user.username }}" required><label>Email</label><input value="{{ user.email }}" disabled><button class="btn btn-primary" type="submit">Save Changes</button></form></div></div>
+{% endblock %}

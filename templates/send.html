@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Send Bitcoin | ECC Security</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1220;
+            color: #ffffff;
+            font-family: Poppins, Arial, sans-serif;
+        }
+
+        .container-box {
+            width: 90%;
+            max-width: 750px;
+            margin: 50px auto;
+        }
+
+        .card-box {
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .35);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .bitcoin-icon {
+            width: 70px;
+            height: 70px;
+            margin: auto;
+            border-radius: 50%;
+            background: #f7931a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            color: #ffffff;
+        }
+
+        .title h2 {
+            margin-top: 18px;
+            font-weight: 700;
+        }
+
+        .title p {
+            color: #94a3b8;
+        }
+
+        label {
+            color: #dbe4f0;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #ffffff;
+            padding: 13px;
+        }
+
+        .form-control:focus {
+            background: #1e293b;
+            color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: none;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .send-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .send-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .info-box {
+            margin-top: 25px;
+            padding: 18px;
+            background: rgba(37, 99, 235, .08);
+            border: 1px solid rgba(37, 99, 235, .25);
+            border-radius: 12px;
+        }
+
+        .info-box h5 {
+            color: #60a5fa;
+        }
+
+        .info-box p {
+            color: #94a3b8;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .balance {
+            background: #0b1220;
+            border: 1px solid #263449;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .balance span {
+            color: #94a3b8;
+        }
+
+        .balance strong {
+            color: #4ade80;
+            font-size: 20px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #93c5fd;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container-box">
+
+    <div class="card-box">
+
+        <div class="title">
+
+            <div class="bitcoin-icon">
+                ₿
+            </div>
+
+            <h2>
+                Send Bitcoin
+            </h2>
+
+            <p>
+                Secure ECC-signed Bitcoin transaction
+            </p>
+
+        </div>
+
+
+        <div class="balance">
+
+            <span>
+                Available Balance
+            </span>
+
+            <br>
+
+            <strong>
+                {{ "%.8f"|format(user.balance or 0) }} BTC
+            </strong>
+
+        </div>
+
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="alert alert-warning">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <form
+            method="POST"
+            action="{{ url_for('send') }}"
+        >
+
+
+            <div class="mb-4">
+
+                <label>
+                    Receiver Wallet Address
+                </label>
+
+                <input
+                    type="text"
+                    name="receiver"
+                    class="form-control"
+                    placeholder="Enter receiver Bitcoin address"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label>
+                    Amount (BTC)
+                </label>
+
+                <input
+                    type="number"
+                    name="amount"
+                    class="form-control"
+                    placeholder="0.001"
+                    min="0.00000001"
+                    step="0.00000001"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="send-btn"
+            >
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Send Bitcoin
+
+            </button>
+
+        </form>
+
+
+        <div class="info-box">
+
+            <h5>
+                <i class="fa-solid fa-shield-halved"></i>
+                ECC Security
+            </h5>
+
+            <p>
+
+                Your transaction is hashed using SHA-256
+                and digitally signed using the sender's
+                secp256k1 ECC private key.
+
+                The signature is then verified using the
+                corresponding ECC public key before the
+                transaction is confirmed.
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

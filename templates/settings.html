@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">SYSTEM</div><h1>Settings</h1><p>Application preferences for the academic simulation.</p></div></section>
+<div class="settings-grid"><div class="card setting"><h2>Dark Interface</h2><p>The application uses a dark security dashboard theme.</p><span class="badge success">Enabled</span></div><div class="card setting"><h2>Notifications</h2><p>Flash messages report registration, login and transaction events.</p><span class="badge success">Enabled</span></div><div class="card setting"><h2>Two-Factor Authentication</h2><p>Reserved as a future extension.</p><span class="badge">Simulation</span></div><div class="card setting"><h2>Security Mode</h2><p>ECC secp256k1, SHA-256 and ECDSA are used in the transaction flow.</p><span class="badge success">Active</span></div></div>
+{% endblock %}

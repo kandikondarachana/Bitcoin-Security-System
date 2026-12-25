@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Home | ECC Bitcoin Security{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">ECC • SHA-256 • ECDSA • BLOCKCHAIN</div>
+    <h1>Secure Bitcoin Transactions with <span>Elliptic Curve Cryptography</span></h1>
+    <p>Educational web application demonstrating wallet generation, transaction signing, verification and blockchain simulation.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">Create Secure Wallet</a>
+      <a class="btn btn-outline btn-lg" href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="big-coin">₿</div>
+    <h3>Security Pipeline</h3>
+    <div class="pipeline">
+      <span>ECC Keys</span><i class="fa-solid fa-arrow-right"></i>
+      <span>SHA-256</span><i class="fa-solid fa-arrow-right"></i>
+      <span>ECDSA</span><i class="fa-solid fa-arrow-right"></i>
+      <span>Blockchain</span>
+    </div>
+  </div>
+</section>
+<section class="feature-grid">
+  <div class="card"><i class="fa-solid fa-key"></i><h3>ECC Wallet</h3><p>Generate a secp256k1 public/private key pair for the simulated wallet.</p></div>
+  <div class="card"><i class="fa-solid fa-fingerprint"></i><h3>SHA-256</h3><p>Hash transaction data to provide integrity and tamper detection.</p></div>
+  <div class="card"><i class="fa-solid fa-signature"></i><h3>ECDSA</h3><p>Digitally sign and verify transactions before they are recorded.</p></div>
+  <div class="card"><i class="fa-solid fa-link"></i><h3>Blockchain</h3><p>Store confirmed transactions in linked blocks for an integrity demonstration.</p></div>
+</section>
+<section class="notice">This is an academic simulation. It does not send real Bitcoin and should not be used with real funds.</section>
+{% endblock %}

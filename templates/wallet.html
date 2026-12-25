@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Wallet<div class="card"><h2>Wallet Security Score</h2><p>Review the educational security checklist for this wallet.</p><a class="btn btn-primary" href="{{ url_for('wallet_security_score') }}">View Score</a></div>
+{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">ECC WALLET</div><h1>Your Wallet</h1><p>Keep your private key secret. This project is a simulation and uses encrypted local storage.</p></div></section>
+<div class="wallet-grid">
+  <div class="card"><h2>Wallet Address</h2><div class="code-box">{{ user.wallet_address }}</div><button class="btn btn-outline" onclick="copyText('{{ user.wallet_address }}')">Copy Address</button></div>
+  <div class="card"><h2>Public Key</h2><div class="code-box">{{ user.public_key }}</div><button class="btn btn-outline" onclick="copyText('{{ user.public_key }}')">Copy Public Key</button></div>
+  <div class="card"><h2>Balance</h2><div class="balance-big">{{ "%.8f"|format(user.balance) }} BTC</div><a class="btn btn-primary" href="{{ url_for('send') }}">Send Bitcoin</a></div>
+  <div class="card security-card"><h2>Key Security</h2><p><i class="fa-solid fa-lock"></i> Private key is encrypted in the database and is used server-side only for transaction signing.</p></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>function copyText(v){navigator.clipboard.writeText(v);alert('Copied to clipboard.');}</script>{% endblock %}

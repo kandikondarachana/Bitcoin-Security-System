@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Transaction Explorer{% endblock %}
+{% block content %}
+<section class="page-head"><div><div class="eyebrow">LOCAL TRANSACTION LEDGER</div><h1>Transaction Explorer</h1><p>Explore the simulated transaction records stored by this application. This is not the Bitcoin mainnet.</p></div></section>
+<div class="card">
+{% if transactions %}
+<div class="table-wrap"><table class="table"><thead><tr><th>Transaction hash</th><th>Sender</th><th>Receiver</th><th>Amount (BTC)</th><th>Status</th><th>Timestamp</th><th>Integrity test</th></tr></thead><tbody>
+{% for tx in transactions %}<tr><td><code>{{ tx.transaction_hash }}</code></td><td>{{ tx.sender }}</td><td>{{ tx.receiver }}</td><td>{{ "%.8f"|format(tx.amount or 0) }}</td><td>{{ tx.status }}</td><td>{{ tx.timestamp.strftime('%d-%m-%Y %H:%M:%S') if tx.timestamp else '-' }}</td><td><a class="btn btn-outline" href="{{ url_for('transaction_tamper', transaction_id=tx.id) }}">Test tampering</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p>No transaction records yet. Create a simulated transaction to see it here.</p>{% endif %}
+</div>
+{% endblock %}

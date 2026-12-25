@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login | ECC Bitcoin Security{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-icon">₿</div>
+    <h1>Welcome Back</h1>
+    <p>Login to access your secure simulated wallet.</p>
+    <form method="POST" action="{{ url_for('login') }}">
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="Enter email" required>
+      <label>Password</label>
+      <div class="password-box"><input id="password" type="password" name="password" placeholder="Enter password" required><button type="button" onclick="togglePassword()">Show</button></div>
+      <button class="btn btn-primary full" type="submit">Login</button>
+    </form>
+    <p class="auth-bottom">Don't have an account? <a href="{{ url_for('register') }}">Register</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>function togglePassword(){const p=document.getElementById('password');p.type=p.type==='password'?'text':'password';}</script>{% endblock %}

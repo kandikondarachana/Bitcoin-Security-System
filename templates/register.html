@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register | ECC Bitcoin Security{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card wide">
+    <div class="auth-icon">₿</div>
+    <h1>Create Account</h1>
+    <p>Your simulated ECC wallet will be created automatically.</p>
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="two-col">
+        <div><label>Full Name</label><input name="fullname" required placeholder="Full name"></div>
+        <div><label>Username</label><input name="username" required placeholder="Username"></div>
+      </div>
+      <label>Email Address</label><input type="email" name="email" required placeholder="Email">
+      <div class="two-col">
+        <div><label>Password</label><input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters"></div>
+        <div><label>Confirm Password</label><input type="password" name="confirm_password" required placeholder="Repeat password"></div>
+      </div>
+      <button class="btn btn-primary full" type="submit">Create Secure Wallet</button>
+    </form>
+    <p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</div>
+{% endblock %}
